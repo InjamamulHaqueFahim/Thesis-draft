@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Feedback saved{% endblock %}
+{% block heading %}Feedback saved{% endblock %}
+{% block body %}
+<section class="panel narrow">
+  <p>Your {{ "agreement" if agreement == "agree" else "disagreement" }} is waiting for a researcher. Nothing is added to training until that review approves an explicit label.</p>
+  <div class="actions"><a class="button" href="/">Screen another comment</a></div>
+</section>
+{% endblock %}

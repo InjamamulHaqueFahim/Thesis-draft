@@ -1,0 +1,15 @@
+optuna>=4.0
+flask>=3.0
+scikit-learn
+xgboost
+pandas
+numpy
+matplotlib
+joblib
+transformers
+datasets
+torch
+shap
+lime
+nltk
+pyarrow

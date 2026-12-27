@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ADHD risk screening{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block page %}{% endblock %}">
+  {% set in_admin = request.path.startswith("/admin") %}
+  <header class="top">
+    <a class="brand" href="/"><img src="{{ url_for('static', filename='icon.svg') }}" alt="">ADHD risk screening</a>
+    <nav aria-label="Pages">
+      <a href="/"{% if not in_admin %} aria-current="page"{% endif %}>Screening</a>
+      <a href="/admin"{% if in_admin %} aria-current="page"{% endif %}>Researcher dashboard</a>
+    </nav>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}<p class="flash" role="status">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    <div class="head">
+      <div>
+        <h1>{% block heading %}Explainable ADHD risk screening{% endblock %}</h1>
+        <p class="lead">Research demo on written comments. This is not a medical diagnosis.</p>
+      </div>
+      {% block tools %}{% endblock %}
+    </div>
+    {% block body %}{% endblock %}
+  </main>
+  <script>
+    // Show that work is in progress. Coming back with the browser's Back button resets the text.
+    document.querySelectorAll("form button[data-busy]").forEach(function (button) {
+      var label = button.textContent;
+      button.form.addEventListener("submit", function () {
+        button.textContent = button.dataset.busy;
+        button.setAttribute("aria-busy", "true");
+      });
+      window.addEventListener("pageshow", function () {
+        button.textContent = label;
+        button.removeAttribute("aria-busy");
+      });
+    });
+  </script>
+</body>
+</html>

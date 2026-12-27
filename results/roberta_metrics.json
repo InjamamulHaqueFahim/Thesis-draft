@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "accuracy": 0.8083,
+    "precision": 0.7918,
+    "recall": 0.8367,
+    "f1": 0.8136,
+    "roc_auc": 0.892
+  }
+}

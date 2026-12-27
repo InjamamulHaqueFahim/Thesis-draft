@@ -1,0 +1,26 @@
+{
+  "model_key": "distilbert",
+  "text_mode": "full",
+  "max_length": 256,
+  "frozen_layers": 0,
+  "stages": [
+    {
+      "epochs": 3,
+      "batch_size": 16,
+      "learning_rate": 3e-05
+    },
+    {
+      "epochs": 2,
+      "batch_size": 8,
+      "learning_rate": 3e-05
+    }
+  ],
+  "best_epoch": "stage 2, epoch 2",
+  "validation_metrics": {
+    "accuracy": 0.9166666666666666,
+    "precision": 0.9084967320261438,
+    "recall": 0.9266666666666666,
+    "f1": 0.9174917491749175,
+    "roc_auc": 0.9736777777777778
+  }
+}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block page %}home{% endblock %}
+{% block body %}
+<form class="panel" action="/screen" method="post">
+  <label for="text">Comment</label>
+  <textarea id="text" name="text" required maxlength="4000" placeholder="I have ADHD and I can't focus at work."></textarea>
+  <div class="actions"><button type="submit" data-busy="Screening...">Screen comment</button></div>
+</form>
+<div class="about">
+  <p>Six models and their ensemble score whether the comment is ADHD-related, and the main model shows the words behind its score. You can agree or disagree afterwards. A researcher reviews every correction before it can be used for training.</p>
+  <p class="muted">The models learned criteria based on words such as ADHD, medicine names, focus, distraction and forgetting. A comment that describes the same problems in other words is usually scored as not ADHD-related.</p>
+</div>
+{% endblock %}

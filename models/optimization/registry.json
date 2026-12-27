@@ -1,0 +1,7 @@
+{
+  "active_classical": "C:\\Users\\ahmed\\OneDrive\\Desktop\\Thesis Final\\models\\optimization\\active_classical.joblib",
+  "version": "tuned-logistic-20261203T080439Z",
+  "model_name": "logistic",
+  "role": "tuned",
+  "selection_metric": "stratified_cv_accuracy_on_training_split"
+}

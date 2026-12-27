@@ -1,0 +1,47 @@
+{
+  "criteria_version": "labeling_criteria_v3.0_adhd_comment_only",
+  "instructor_source_url": "https://www.reddit.com/r/ADHD/",
+  "data_files_used": [
+    "ADHD-comment.csv"
+  ],
+  "combined_data_used": false,
+  "labeling_principle": "ONLY ADHD-comment.csv (r/ADHD). ADHD(1) = comments matching ADHD experiential/content criteria; Control(0) = quality comments from the same file that do not meet those criteria.",
+  "sample_size_per_class": 2000,
+  "random_state": 42,
+  "class_counts": {
+    "1": 2000,
+    "0": 2000
+  },
+  "pipeline": {
+    "only_file": "ADHD-comment.csv",
+    "source_url": "https://www.reddit.com/r/ADHD/",
+    "subreddit": "ADHD",
+    "combined_data_used": false,
+    "scanned": 43440,
+    "rejects": {
+      "empty_or_tombstone": 3580,
+      "too_short_chars": 3917,
+      "too_short_tokens": 361,
+      "bot": 1
+    },
+    "adhd_kept_pre_sample": 8000,
+    "control_kept_pre_sample": 8000,
+    "min_adhd_categories": 2,
+    "criteria_categories": [
+      "attention_focus",
+      "hyperactivity_restless",
+      "impulsivity",
+      "executive_function",
+      "organization_planning",
+      "emotional_regulation",
+      "identity_diagnosis_meds"
+    ]
+  },
+  "inclusion": {
+    "min_chars": 40,
+    "min_tokens": 8,
+    "latin_ratio_min": 0.7,
+    "min_adhd_categories": 2
+  },
+  "output_path": "C:\\Users\\ahmed\\OneDrive\\Documents\\Thesis F\\data\\final_labeled_adhd_dataset.csv"
+}

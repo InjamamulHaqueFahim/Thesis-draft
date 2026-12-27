@@ -1,0 +1,56 @@
+{
+  "model_key": "distilbert",
+  "model_dir": "C:\\Users\\ahmed\\OneDrive\\Desktop\\Thesis Final\\models\\optimization\\transformers\\distilbert",
+  "text_mode": "natural",
+  "params": {
+    "learning_rate": 2.6787426201616686e-05,
+    "batch_size": 8,
+    "epochs": 5,
+    "weight_decay": 0.07725056264596475,
+    "warmup_ratio": 0.10467178784931688,
+    "max_length": 224,
+    "dropout": 0.1,
+    "label_smoothing": 0.0,
+    "lr_scheduler_type": "linear"
+  },
+  "max_length": 224,
+  "n_trials": 6,
+  "n_completed": 6,
+  "selection_metric": "accuracy",
+  "validation_metrics": {
+    "accuracy": 0.8216666666666667,
+    "precision": 0.8122977346278317,
+    "recall": 0.8366666666666667,
+    "f1": 0.8243021346469622,
+    "roc_auc": 0.900611111111111,
+    "confusion_matrix": [
+      [
+        242,
+        58
+      ],
+      [
+        49,
+        251
+      ]
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.8133333333333334,
+    "precision": 0.8263888888888888,
+    "recall": 0.7933333333333333,
+    "f1": 0.8095238095238095,
+    "roc_auc": 0.8927222222222222,
+    "confusion_matrix": [
+      [
+        250,
+        50
+      ],
+      [
+        62,
+        238
+      ]
+    ],
+    "n": 600
+  },
+  "cv": null
+}

@@ -1,0 +1,11 @@
+{
+  "learning_rate": 2.6787426201616686e-05,
+  "batch_size": 8,
+  "epochs": 5,
+  "weight_decay": 0.07725056264596475,
+  "warmup_ratio": 0.10467178784931688,
+  "max_length": 224,
+  "dropout": 0.1,
+  "label_smoothing": 0.0,
+  "lr_scheduler_type": "linear"
+}

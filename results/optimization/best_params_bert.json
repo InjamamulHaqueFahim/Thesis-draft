@@ -1,0 +1,11 @@
+{
+  "learning_rate": 2.880645080228824e-05,
+  "batch_size": 16,
+  "epochs": 4,
+  "weight_decay": 0.014788356442042164,
+  "warmup_ratio": 0.11756677022116468,
+  "max_length": 192,
+  "dropout": 0.2,
+  "label_smoothing": 0.05,
+  "lr_scheduler_type": "cosine"
+}

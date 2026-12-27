@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block heading %}This comment is {% if prediction.predicted_label == 1 %}ADHD-related{% else %}not ADHD-related{% endif %}{% endblock %}
+{% block tools %}<div class="actions"><a class="button quiet" href="/">Screen another comment</a></div>{% endblock %}
+{% block body %}
+{% if prediction.protocol == "pretrained_artifact_unknown_split" %}
+<p class="notice">This score uses the original saved model. Its training data was not recorded, so it is not part of the reported results. Run <code>.venv\Scripts\python train_full_text.py deploy</code> to use the current model.</p>
+{% endif %}
+{% if blocked %}
+<p class="notice">This comment is part of the validation or test set. It can be reviewed, and it will not be added to training.</p>
+{% endif %}
+<section class="panel verdict" aria-label="Main result">
+  <blockquote>{{ prediction.model_text }}</blockquote>
+  <div class="meter" role="img" aria-label="ADHD-related score {{ '%.3f'|format(prediction.proba_adhd) }} on a scale from 0 to 1"><span style="width: {{ '%.1f'|format(prediction.proba_adhd * 100) }}%"></span></div>
+  <div class="scale" aria-hidden="true"><span>Not ADHD-related</span><span>0.5</span><span>ADHD-related</span></div>
+  <dl class="facts">
+    <div><dt>ADHD-related score</dt><dd>{{ "%.3f"|format(prediction.proba_adhd) }}</dd></div>
+    <div><dt>Confidence</dt><dd>{{ "%.1f"|format(prediction.confidence * 100) }}%</dd></div>
+    <div><dt>Main model</dt><dd>{{ model_names.get(prediction.model_name, prediction.model_name) }}</dd></div>
+  </dl>
+  <p>This says whether the comment matches our criteria for ADHD-related content. It cannot tell whether the writer has ADHD.</p>
+  <p class="muted">Model version {{ prediction.model_version }}</p>
+</section>
+
+{% if all_models %}
+<h2>What every model says</h2>
+<div class="panel scroll">
+<table class="models">
+  <thead><tr><th>Model</th><th>Result</th><th>Score</th><th>Test accuracy</th></tr></thead>
+  <tbody>
+  {% for row in all_models %}
+  <tr{% if row.name == model_names.ensemble %} class="total"{% endif %}>
+    <td>{{ row.name }}</td>
+    <td>{{ labels[row.predicted_label] }}</td>
+    <td><div class="score">{{ "%.3f"|format(row.proba_adhd) }}<i><b style="width: {{ '%.1f'|format(row.proba_adhd * 100) }}%"></b></i></div></td>
+    <td>{% if row.test_accuracy is not none %}{{ "%.1f"|format(row.test_accuracy * 100) }}%{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+{% macro bars(rows, method) %}
+{% if rows is none %}<p class="muted">{{ method }} could not be computed for this comment.</p>
+{% elif not rows %}<p class="muted">No single word in this comment changes the score noticeably.</p>
+{% else %}
+<ul class="explain">
+  {% for item in rows %}
+  <li><span>{% if item.summary %}{{ item.token }}{% else %}<code>{{ item.token }}</code>{% endif %}</span>
+    <span class="track"><b class="{{ item.direction }}" style="width: {{ '%.1f'|format(item.width / 2) }}%"></b></span>
+    <span class="value">{{ "%+.3f"|format(item.weight) }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}
+<h2>Why the main model gave this score</h2>
+<p class="muted">Blue bars to the right push towards ADHD-related. Red bars to the left push away from it.</p>
+<div class="split">
+  <section class="panel"><h3>SHAP</h3><p class="muted">Calculated from the model itself.</p>{{ bars(shap_rows, "SHAP") }}</section>
+  <section class="panel"><h3>LIME</h3><p class="muted">Removes words and watches how the score changes.</p>{{ bars(lime_rows, "LIME") }}</section>
+</div>
+
+<h2>Your feedback</h2>
+<form class="panel" action="/feedback" method="post">
+  <input type="hidden" name="prediction_id" value="{{ prediction_id }}">
+  <p>Agreeing or disagreeing stores a suggestion. It does not change the model and it is not treated as a verified label. A researcher has to approve an explicit label first.</p>
+  <fieldset class="choices" aria-label="Do you agree with the result?">
+    <label><input type="radio" name="agreement" value="agree" required> I agree: {{ labels[prediction.predicted_label] }}</label>
+    <label><input type="radio" name="agreement" value="disagree"> I disagree</label>
+  </fieldset>
+  <div class="split">
+    <div class="field">
+      <label for="suggested_label">Label to suggest</label>
+      <select id="suggested_label" name="suggested_label" required>
+        <option value="1" {% if prediction.predicted_label == 1 %}selected{% endif %}>{{ labels[1] }}</option>
+        <option value="0" {% if prediction.predicted_label == 0 %}selected{% endif %}>{{ labels[0] }}</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="comment">Optional note</label>
+      <textarea id="comment" name="comment" placeholder="What should the reviewer know?"></textarea>
+    </div>
+  </div>
+  <button type="submit" data-busy="Saving...">Submit feedback</button>
+</form>
+<script>
+  (function () {
+    var select = document.getElementById("suggested_label");
+    var pred = "{{ prediction.predicted_label }}";
+    var opp = pred === "1" ? "0" : "1";
+    document.querySelectorAll('input[name="agreement"]').forEach(function (radio) {
+      radio.addEventListener("change", function () {
+        if (select) {
+          select.value = radio.value === "disagree" ? opp : pred;
+        }
+      });
+    });
+  })();
+</script>
+{% endblock %}

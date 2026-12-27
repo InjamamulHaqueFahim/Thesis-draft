@@ -1,0 +1,16 @@
+# Can be rebuilt: python -m venv .venv, then pip install -r requirements-lock.txt
+.venv/
+__pycache__/
+*.pyc
+
+# Training checkpoints (about 12.5 GB). The finished models are in BERT_Model, RoBERTa_Model and models/.
+RoBERTa_Output/
+bert_output/
+checkpoint-*/
+results/optimization/transformer_cv_*/
+
+# Comments typed into the demo and the models retrained on them are private. The demo creates a new database by itself.
+data/hitl_feedback.sqlite*
+models/**/versions/hitl-*/
+results/**/hitl_history.json
+results/**/hitl-*

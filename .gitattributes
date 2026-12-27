@@ -1,0 +1,4 @@
+# Keep every file byte for byte. The frozen split checks the dataset's SHA-256, so line endings must not change.
+* -text
+# GitHub refuses normal files over 100 MB. Git LFS stores the transformer weights.
+*.safetensors filter=lfs diff=lfs merge=lfs -text

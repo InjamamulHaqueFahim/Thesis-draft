@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Researcher dashboard{% endblock %}
+{% block heading %}Researcher dashboard{% endblock %}
+{% block tools %}<div class="actions"><a class="button quiet" href="/admin/export.csv">Download feedback CSV</a><a class="button quiet" href="/admin/logout">Log out</a></div>{% endblock %}
+{% block body %}
+<dl class="facts counts">
+  <div><dt>Pending</dt><dd>{{ counts.pending }}</dd></div>
+  <div><dt>Approved</dt><dd>{{ counts.approved }}</dd></div>
+  <div><dt>Rejected</dt><dd>{{ counts.rejected }}</dd></div>
+</dl>
+
+<h2>Retrain from approved feedback</h2>
+<form class="panel" action="/admin/retrain" method="post">
+  <p>Approved comments are added to the training comments, and the main model is trained again. Validation and test comments are never used for training: a comment that matches one is skipped. Pending and rejected feedback stays out.</p>
+  <button type="submit" data-busy="Retraining, about 20 seconds...">Retrain screening model</button>
+</form>
+
+{% if history %}
+<h2>Before and after retraining</h2>
+<p class="muted">Small ups and downs are normal. With 600 test comments, a change of less than about 2 points is noise.</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Version</th><th>Approved rows</th><th>Test accuracy before</th><th>Test accuracy after</th><th>Test ROC-AUC before</th><th>Test ROC-AUC after</th></tr></thead>
+  <tbody>
+  {% for item in history %}
+  <tr>
+    <td>{{ item.version }}</td>
+    <td>{{ item.n_feedback_samples }}</td>
+    <td>{{ "%.1f"|format(item.metrics_before.accuracy * 100) }}%</td>
+    <td>{{ "%.1f"|format(item.metrics_after.accuracy * 100) }}%</td>
+    <td>{{ "%.3f"|format(item.metrics_before.roc_auc) }}</td>
+    <td>{{ "%.3f"|format(item.metrics_after.roc_auc) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+<h2>Feedback queue</h2>
+{% for row in rows %}
+<article class="panel item">
+  <header><span class="status {{ row.status }}">{{ row.status|capitalize }}</span><span>Feedback {{ row.id }}: the user {{ row.agreement }}s</span>
+    {% if row.blocked_from_training %}<span>Validation or test comment, never used for training</span>{% endif %}
+  </header>
+  <p class="text">{{ row.raw_text }}</p>
+  <p class="muted">The model said {{ labels[row.predicted_label] }} at {{ "%.1f"|format(row.confidence * 100) }}% confidence.
+    {% if row.user_suggested_label is not none %}Suggested label: {{ labels[row.user_suggested_label] }}.{% endif %}
+    {% if row.training_label is not none %}Approved training label: {{ labels[row.training_label] }}.{% endif %}
+  </p>
+  {% if row.comment %}<p class="muted">User's note: {{ row.comment }}</p>{% endif %}
+  {% if row.status == "pending" %}
+  <form class="review" action="/admin/feedback/{{ row.id }}" method="post">
+    <div class="split">
+      <div class="field">
+        <label for="label-{{ row.id }}">Label to approve</label>
+        <select id="label-{{ row.id }}" name="training_label">
+          <option value="1" {% if (row.user_suggested_label if row.user_suggested_label is not none else row.predicted_label) == 1 %}selected{% endif %}>{{ labels[1] }}</option>
+          <option value="0" {% if (row.user_suggested_label if row.user_suggested_label is not none else row.predicted_label) == 0 %}selected{% endif %}>{{ labels[0] }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="note-{{ row.id }}">Reviewer note</label>
+        <input id="note-{{ row.id }}" type="text" name="note" placeholder="Optional">
+      </div>
+    </div>
+    <div class="actions" style="margin-top: 0">
+      <button type="submit" name="decision" value="approved">Approve this label</button>
+      <button class="quiet" type="submit" name="decision" value="rejected">Reject</button>
+    </div>
+  </form>
+  {% elif row.reviewer_note %}
+  <p class="muted">Reviewer: {{ row.reviewer_note }}</p>
+  {% endif %}
+</article>
+{% else %}
+<p class="muted">No feedback yet.</p>
+{% endfor %}
+
+{% if summary %}
+<h2>Test results</h2>
+<p class="muted">{{ summary.test.ensemble.n }} comments that no model was trained on. Main model in use: {{ model_names.get(registry.model_name, registry.model_name) }}, version {{ registry.version }}. XGBoost was chosen as the main model by cross-validation on the training comments.</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead>
+  <tbody>
+  {% for name, scores in summary.test.items() %}
+  <tr{% if name == "ensemble" %} class="total"{% endif %}>
+    <td>{{ model_names[name] }}</td>
+    <td>{{ "%.1f"|format(scores.accuracy * 100) }}%</td>
+    <td>{{ "%.3f"|format(scores.precision) }}</td>
+    <td>{{ "%.3f"|format(scores.recall) }}</td>
+    <td>{{ "%.3f"|format(scores.f1) }}</td>
+    <td>{{ "%.3f"|format(scores.roc_auc) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="muted" style="margin-top: 16px">Accuracy means agreement with our keyword-based labeling criteria. It is not the ability to detect ADHD in a person. <a href="/artifacts/model_comparison.png">Comparison chart</a> · <a href="/artifacts/model_comparison.csv">Table (CSV)</a></p>
+{% endif %}
+
+<h2>Model versions</h2>
+{% if versions %}
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Version</th><th>Model</th><th>Approved samples</th><th>Active</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for version in versions %}
+  <tr>
+    <td>{{ version.version }}</td>
+    <td>{{ model_names.get(version.model_name, version.model_name) }}</td>
+    <td>{{ version.n_feedback_samples }}</td>
+    <td>{{ "Yes" if version.is_active else "" }}</td>
+    <td>{{ version.created_at }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<p class="muted">No feedback retrains yet.</p>{% endif %}
+{% endblock %}

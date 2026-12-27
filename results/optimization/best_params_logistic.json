@@ -1,0 +1,39 @@
+{
+  "params": {
+    "max_features": 20000,
+    "ngram_high": 3,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "use_char": true,
+    "char_max_features": 15000,
+    "C": 1.6056615244466967,
+    "l1_ratio": 0.3989974146831084,
+    "class_weight": "balanced",
+    "max_df": 0.9
+  },
+  "metric": "accuracy",
+  "cv_score_mean": 0.7520502172246358,
+  "cv_f1_mean": 0.7539747272337254,
+  "metrics": {
+    "accuracy": {
+      "mean": 0.7520502172246358,
+      "std": 0.020283196783890567
+    },
+    "precision": {
+      "mean": 0.7489066871551939,
+      "std": 0.023963216903414453
+    },
+    "recall": {
+      "mean": 0.7592857142857142,
+      "std": 0.01723931198021024
+    },
+    "f1": {
+      "mean": 0.7539747272337254,
+      "std": 0.018865933488749466
+    },
+    "roc_auc": {
+      "mean": 0.8305641229610125,
+      "std": 0.012948384929635615
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Researcher login{% endblock %}
+{% block heading %}Researcher login{% endblock %}
+{% block body %}
+<form class="panel narrow" action="/admin/login" method="post">
+  <label for="password">Researcher password</label>
+  <input id="password" name="password" type="password" required autofocus>
+  <div class="actions"><button type="submit">Open dashboard</button></div>
+  <p class="muted" style="margin-top: 18px">Default local password is <code>researcher</code> unless ADHD_ADMIN_PASSWORD is set.</p>
+</form>
+{% endblock %}

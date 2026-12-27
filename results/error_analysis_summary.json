@@ -1,0 +1,62 @@
+{
+  "model": "ensemble",
+  "n_test": 600,
+  "n_errors": 148,
+  "error_rate": 0.24666666666666667,
+  "fp": 76,
+  "fn": 72,
+  "mean_error_word_count": 43.13513513513514,
+  "top_cues_in_errors": [
+    [
+      "med",
+      47
+    ],
+    [
+      "work",
+      37
+    ],
+    [
+      "focus",
+      17
+    ],
+    [
+      "school",
+      13
+    ],
+    [
+      "anxiety",
+      10
+    ],
+    [
+      "sleep",
+      8
+    ],
+    [
+      "routine",
+      5
+    ],
+    [
+      "distract",
+      4
+    ],
+    [
+      "forgot",
+      2
+    ],
+    [
+      "overwhelm",
+      2
+    ],
+    [
+      "procrastinat",
+      1
+    ]
+  ],
+  "limitations": [
+    "Content criteria labels approximate clinical ADHD; Reddit discourse \u2260 diagnosis.",
+    "ADHD and Control both come from ADHD-comment.csv (r/ADHD), so classes share community style.",
+    "Leakage-word removal may remove useful clinical context from training features.",
+    "Short / sarcastic / ironic comments are hard for bag-of-words and even transformers.",
+    "Binary framing collapses comorbidity (anxiety/depression overlap)."
+  ]
+}

@@ -1,0 +1,59 @@
+# How to Run the ADHD Comment Demo
+
+## 1. Start it
+Double-click RUN_PROJECT.bat. Wait until the window says "Ready" (15 to 60 seconds, while the models load).
+Do this before your presentation starts. After that, each comment takes about one second.
+
+Or, in a terminal in this folder:
+
+   .venv\Scripts\python app.py
+
+On another PC, first create the environment:
+
+   py -3.11 -m venv .venv
+   .venv\Scripts\python -m pip install -r requirements-lock.txt
+
+Optional settings:
+- PORT (default 5000), for example  $env:PORT = "5055"  in PowerShell if port 5000 is in use.
+- ADHD_ADMIN_PASSWORD (default "researcher") sets the dashboard password.
+
+## 2. Screen a comment
+Open http://127.0.0.1:5000 and paste a comment. The page shows:
+- the main model's result (XGBoost, 95.7% on the test set),
+- what all six models and the ensemble say, with their test accuracy,
+- the words behind the score (SHAP and LIME),
+- a form to agree or disagree. Feedback is only stored; the model does not change yet.
+
+Good examples to show:
+   "I have ADHD and my Adderall helps me focus at work."          ADHD-related (all six models)
+   "I have ADHD."                                                 ADHD-related (all six)
+   "People who have ADHD are often creative."                     Not ADHD-related (all six)
+   "I don't have ADHD, but my husband does."                      Not ADHD-related (all six)
+   "I love cooking pasta with my family on Sundays."              Not ADHD-related (all six)
+
+## 3. Be ready for these two comments
+An examiner may try them:
+
+   "I keep losing my keys and I can never finish what I start."   Not ADHD-related (1%)
+   "My friend takes Adderall for her exams."                      ADHD-related (98%)
+
+What to answer: the models learned our labeling criteria, which are based on words such as ADHD, medicine names,
+focus and forgetting. They judge whether a comment is ADHD-related, not whether the writer has ADHD. Descriptions
+without such words are missed. This is a limitation we report (docs/FULL_TEXT_RESULTS.md).
+
+## 4. Researcher dashboard and retraining (/admin)
+1. Open http://127.0.0.1:5000/admin and sign in (default password: researcher).
+2. Approve a pending comment with a label, or reject it.
+3. Click "Retrain screening model". The main model is trained again on the training comments plus approved feedback.
+   - Validation and test comments are never used for training. All 1,200 are recognised when pasted in.
+   - Pending and rejected feedback stays out.
+   - The test accuracy may move a little up or down. A change of less than about 2 points is noise.
+To go back to the original model:  .venv\Scripts\python train_full_text.py deploy
+
+## 5. Run the tests
+   .venv\Scripts\python -m unittest tests.test_protocol tests.test_labeling
+
+## 6. Train the models again
+   See docs/FULL_TEXT_RESULTS.md, section 6. The older experiments (words deleted) use run_experiments.py.
+
+Disclaimer: research demo on written comments. It is not a medical diagnosis.

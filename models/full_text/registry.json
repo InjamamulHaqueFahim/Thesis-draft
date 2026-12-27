@@ -1,0 +1,7 @@
+{
+  "active_classical": "active_classical.joblib",
+  "version": "full-text-xgboost-20261227T205310Z",
+  "model_name": "xgboost",
+  "role": "full_text",
+  "selection_metric": "stratified_cv_accuracy_on_training_split"
+}

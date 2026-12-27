@@ -1,0 +1,17 @@
+{
+  "max_features": 15000,
+  "ngram_high": 1,
+  "min_df": 5,
+  "sublinear_tf": false,
+  "use_char": false,
+  "learning_rate": 0.024320424183217535,
+  "max_depth": 7,
+  "n_estimators": 400,
+  "subsample": 0.9326040543074219,
+  "colsample_bytree": 0.9532410849655719,
+  "reg_lambda": 0.08995191735587167,
+  "reg_alpha": 4.57416205802504e-06,
+  "min_child_weight": 2,
+  "gamma": 1.281323365878769,
+  "max_df": 0.9
+}

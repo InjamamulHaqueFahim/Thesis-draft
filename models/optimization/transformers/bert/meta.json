@@ -1,0 +1,56 @@
+{
+  "model_key": "bert",
+  "model_dir": "C:\\Users\\ahmed\\OneDrive\\Desktop\\Thesis Final\\models\\optimization\\transformers\\bert",
+  "text_mode": "natural",
+  "params": {
+    "learning_rate": 2.880645080228824e-05,
+    "batch_size": 16,
+    "epochs": 4,
+    "weight_decay": 0.014788356442042164,
+    "warmup_ratio": 0.11756677022116468,
+    "max_length": 192,
+    "dropout": 0.2,
+    "label_smoothing": 0.05,
+    "lr_scheduler_type": "cosine"
+  },
+  "max_length": 192,
+  "n_trials": 6,
+  "n_completed": 6,
+  "selection_metric": "accuracy",
+  "validation_metrics": {
+    "accuracy": 0.8266666666666667,
+    "precision": 0.8402777777777778,
+    "recall": 0.8066666666666666,
+    "f1": 0.8231292517006803,
+    "roc_auc": 0.897911111111111,
+    "confusion_matrix": [
+      [
+        254,
+        46
+      ],
+      [
+        58,
+        242
+      ]
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.8183333333333334,
+    "precision": 0.8472727272727273,
+    "recall": 0.7766666666666666,
+    "f1": 0.8104347826086956,
+    "roc_auc": 0.9064333333333333,
+    "confusion_matrix": [
+      [
+        258,
+        42
+      ],
+      [
+        67,
+        233
+      ]
+    ],
+    "n": 600
+  },
+  "cv": null
+}
